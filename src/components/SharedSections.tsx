@@ -1,4 +1,3 @@
-import React from "react";
 import { ArrowRight, BadgeCheck, Calculator, Info, ListChecks, Lock, Scale, ShieldCheck, Sun, UserX } from "lucide-react";
 import { Link } from "react-router-dom";
 

@@ -14,7 +14,7 @@ export type LoanMatch = {
   caution?: string;
 };
 
-const amountByBand: Record<AmountBand, number> = { "under-500": 500, "500-2500": 1500, "2500-10000": 5000, "over-10000": 15000 };
+const amountByBand: Record<AmountBand, number> = { "under-500": 300, "500-2500": 1500, "2500-10000": 5000, "over-10000": 15000 };
 const monthsByBand: Record<AmountBand, number> = { "under-500": 6, "500-2500": 12, "2500-10000": 36, "over-10000": 60 };
 const aprByCredit: Record<CreditBand, number> = { excellent: 9.99, good: 14.99, fair: 22.99, rebuilding: 29.99 };
 
@@ -30,11 +30,13 @@ export function getLoanMatch(answers: LoanAnswers): LoanMatch {
   const lowerCredit = answers.credit === "fair" || answers.credit === "rebuilding";
 
   if (answers.purpose === "consolidation") {
-    if (answers.credit === "rebuilding") {
+    if (answers.credit === "rebuilding" || answers.amount === "under-500" || answers.amount === "500-2500") {
       return {
         title: "Talk to a nonprofit credit counselor",
         summary: "A debt management plan through a nonprofit agency may lower interest on existing balances without taking on a new loan.",
-        why: "When credit is rebuilding, consolidation loan offers may not beat your current rates. A counselor can review your budget for free or a low fee.",
+        why: answers.credit !== "rebuilding"
+          ? "Some consolidation loans have minimum amounts above your balance. Compare fees and repayment plans before borrowing more."
+          : "When credit is rebuilding, consolidation loan offers may not beat your current rates. A counselor can review your budget for free or a low fee.",
         aprRange: "Often reduced card rates",
         amountRange: "Based on current balances",
         questions: ["Is the agency a nonprofit and accredited?", "What monthly fee applies?", "Will accounts need to be closed?"],

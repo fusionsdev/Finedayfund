@@ -1,4 +1,3 @@
-import React from "react";
 import { ArrowRight, CalendarRange, Compass, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "../components/Footer";

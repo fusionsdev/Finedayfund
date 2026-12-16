@@ -11,22 +11,22 @@ import { RepaymentCalculator } from "../components/RepaymentCalculator";
 import { ClosingCta, EducationalDisclaimer, HowItWorks, MobileStickyCta, TrustStrip } from "../components/SharedSections";
 
 const heroImage = "/6dd59ef9-3f02-42dc-8581-1b103f4cf77c.jpg";
-const heroPoints = ["Compare personal loans, credit unions & safer alternatives", "See typical APRs and total cost upfront", "No application, no personal info, no credit check"];
+const heroPoints = ["Compare personal loans, credit unions & safer alternatives", "Estimate monthly payments and total cost", "Keep your answers on this device"];
 
 export function HomePage() {
   return <LoanEstimateProvider><div className="min-h-screen w-full bg-background font-sans text-ink"><Header /><main id="top">
-    <section className="relative overflow-hidden bg-mist px-5 pb-16 pt-10 lg:px-8 lg:pb-20 lg:pt-14">
+    <section className="relative overflow-hidden bg-mist px-5 pb-16 pt-5 lg:px-8 lg:pb-20 lg:pt-14">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-brand-soft" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
+      <div className="relative mx-auto grid max-w-[1200px] gap-5 lg:gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-bold text-brand-dark"><Star className="h-3.5 w-3.5 fill-sun text-sun" />Independent cash loan guide · 100% free</p>
-          <h1 className="mt-5 max-w-[620px] font-heading text-[40px] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[56px]">Need cash fast? Find your best loan option in <span className="relative whitespace-nowrap text-brand">60 seconds<span className="absolute -bottom-1 left-0 h-2 w-full rounded-full bg-sun/50" aria-hidden="true" /></span>.</h1>
-          <p className="mt-5 max-w-[560px] text-[17px] leading-7 text-sub">Answer four quick questions and see which cash loan type—or safer alternative—fits your situation, with typical rates and costs explained in plain English.</p>
-          <ul className="mt-6 space-y-2.5">{heroPoints.map((point) => <li key={point} className="flex items-start gap-2.5 text-[15px] font-medium text-ink"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white"><Check className="h-3 w-3" strokeWidth={3} /></span>{point}</li>)}</ul>
+          <h1 className="mt-5 max-w-[620px] font-heading text-[40px] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[56px]">Compare loan options in <span className="relative whitespace-nowrap text-brand">60 seconds<span className="absolute -bottom-1 left-0 h-2 w-full rounded-full bg-sun/50" aria-hidden="true" /></span>.</h1>
+          <p className="mt-5 max-w-[560px] text-[17px] leading-7 text-sub">Answer four questions to explore loans and alternatives. No application or credit check.</p>
+          <ul className="mt-6 hidden space-y-2.5 lg:block">{heroPoints.map((point) => <li key={point} className="flex items-start gap-2.5 text-[15px] font-medium text-ink"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white"><Check className="h-3 w-3" strokeWidth={3} /></span>{point}</li>)}</ul>
           <div className="mt-7 hidden flex-wrap gap-3 lg:flex"><a href="#calculator" className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-5 py-3 text-sm font-bold text-ink transition hover:bg-ink hover:text-white">Estimate a payment</a><a href="#loan-options" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-bold text-brand-dark hover:underline">Compare loan types <ArrowRight className="h-4 w-4" /></a></div>
-          <div className="mt-7 max-w-[560px]"><EducationalDisclaimer /></div>
+          <div className="mt-7 hidden max-w-[560px] lg:block"><EducationalDisclaimer /></div>
         </div>
-        <div className="mx-auto w-full max-w-[520px]"><LoanMatchGuide /></div>
+        <div className="mx-auto w-full max-w-[520px]"><LoanMatchGuide /><div className="mt-4 lg:hidden"><EducationalDisclaimer /></div></div>
       </div>
     </section>
     <TrustStrip />

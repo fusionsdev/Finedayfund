@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Calculator, Car, Check, Clock, CreditCard, HeartPulse, Home, Layers, Lock, RotateCcw, ShoppingBag, TriangleAlert, Zap } from "lucide-react";
-import { useLoanEstimate } from "../contexts/LoanEstimateContext";
+import { ArrowLeft, Calculator, Car, Check, Clock, CreditCard, HeartPulse, Home, Layers, Lock, RotateCcw, ShoppingBag, TriangleAlert, Zap } from "lucide-react";
+import { useLoanEstimate } from "../contexts/useLoanEstimate";
 import { getLoanEstimate, getLoanMatch, type AmountBand, type CreditBand, type LoanAnswers, type LoanPurpose, type Timing } from "../utils/loanMatch";
 
 type LoanMatchGuideProps = {defaultPurpose?: LoanPurpose;};
@@ -16,11 +16,10 @@ const purposeOptions: Option<LoanPurpose>[] = [
 { value: "consolidation", label: "Consolidate debt", detail: "Combine balances", icon: <Layers className="h-5 w-5" /> },
 { value: "purchase", label: "Planned purchase", detail: "Home, moving, big buys", icon: <ShoppingBag className="h-5 w-5" /> }];
 
-const amountOptions: Option<AmountBand>[] = [{ value: "under-500", label: "Under $500" }, { value: "500-2500", label: "$500–$2,500" }, { value: "2500-10000", label: "$2,500–$10,000" }, { value: "over-10000", label: "Over $10,000" }];
+const amountOptions: Option<AmountBand>[] = [{ value: "under-500", label: "Under $500" }, { value: "500-2500", label: "$500–$2,499" }, { value: "2500-10000", label: "$2,500–$10,000" }, { value: "over-10000", label: "Over $10,000" }];
 const timingOptions: Option<Timing>[] = [{ value: "today", label: "As soon as possible", detail: "Today or tomorrow", icon: <Zap className="h-5 w-5" /> }, { value: "week", label: "Within a week", detail: "Some time to compare", icon: <Clock className="h-5 w-5" /> }, { value: "planned", label: "Planning ahead", detail: "Weeks or more", icon: <Check className="h-5 w-5" /> }];
 const creditOptions: Option<CreditBand>[] = [{ value: "excellent", label: "Excellent", detail: "720+" }, { value: "good", label: "Good", detail: "660–719" }, { value: "fair", label: "Fair", detail: "600–659" }, { value: "rebuilding", label: "Rebuilding", detail: "Below 600 / not sure" }];
 const stepLabels = ["Purpose", "Amount", "Timing", "Credit"];
-const stepKeys: Array<keyof LoanAnswers> = ["purpose", "amount", "timing", "credit"];
 
 export function LoanMatchGuide({ defaultPurpose }: LoanMatchGuideProps) {
   const [step, setStep] = useState(0);
@@ -42,10 +41,15 @@ export function LoanMatchGuide({ defaultPurpose }: LoanMatchGuideProps) {
   function choose<K extends keyof LoanAnswers>(key: K, value: LoanAnswers[K]) {
     if (advanceTimer.current) return;
     const fromStep = step;
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      document.getElementById("match")?.scrollIntoView({ block: "start" });
+    }
+    if (fromStep === 0) window.dispatchEvent(new Event("fineday:finder-start"));
     setAnswers((current) => ({ ...current, [key]: value }));
     advanceTimer.current = window.setTimeout(() => {
       advanceTimer.current = null;
-      setStep(Math.min(fromStep + 1, 4));
+      setStep(fromStep + 1);
+      if (fromStep === 3) window.dispatchEvent(new Event("fineday:finder-complete"));
     }, 180);
   }
 
@@ -53,12 +57,13 @@ export function LoanMatchGuide({ defaultPurpose }: LoanMatchGuideProps) {
 
   function estimatePayment() {
     if (!complete) return;
+    window.dispatchEvent(new Event("fineday:estimate-open"));
     setEstimate(getLoanEstimate(answers as LoanAnswers));
     document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" });
   }
 
   return <div id="match" className="scroll-mt-32 overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_60px_rgba(15,42,36,0.12)]">
-    <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5 text-white"><p className="font-heading text-sm font-bold">Free loan option finder</p><span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#a9d9c5]"><Lock className="h-3 w-3" />Private · No credit check</span></div>
+    <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5 text-white"><p className="font-heading text-sm font-bold">Loan option finder</p><span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#a9d9c5]"><Lock className="h-3 w-3" />No credit check</span></div>
     <div className="p-5 sm:p-6">
       {!result && <div className="flex gap-1.5" aria-label={`Step ${step + 1} of 4`}>{stepLabels.map((label, index) => <div key={label} className="flex-1"><div className={`h-1.5 rounded-full transition-colors ${index <= step ? "bg-brand" : "bg-line"}`} /><span className={`mt-1.5 hidden text-[10px] font-semibold sm:block ${index <= step ? "text-brand-dark" : "text-sub"}`}>{label}</span></div>)}</div>}
       <AnimatePresence mode="wait">
@@ -71,21 +76,21 @@ export function LoanMatchGuide({ defaultPurpose }: LoanMatchGuideProps) {
           </div>}
         </motion.div>
       </AnimatePresence>
-      {!result && <div className="mt-5 flex items-center justify-between border-t border-line pt-4"><button type="button" disabled={step === 0} onClick={() => goTo(step - 1)} className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-sub transition hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40"><ArrowLeft className="h-4 w-4" /> Back</button><button type="button" disabled={!answers[stepKeys[step]]} onClick={() => goTo(step + 1)} className="inline-flex h-10 items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40">{step === 3 ? "See my option" : "Continue"}<ArrowRight className="h-4 w-4" /></button></div>}
+      {!result && step > 0 && <div className="mt-5 border-t border-line pt-4"><button type="button" onClick={() => goTo(step - 1)} className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-sub transition hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40"><ArrowLeft className="h-4 w-4" /> Back</button></div>}
     </div>
   </div>;
 }
 
 function Result({ result, onRestart, onEstimate }: {result: ReturnType<typeof getLoanMatch>;onRestart: () => void;onEstimate: () => void;}) {
   return <div role="status">
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-brand-dark"><Check className="h-3.5 w-3.5" />Your best-fit starting point</span>
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-brand-dark"><Check className="h-3.5 w-3.5" />One option to explore</span>
     <h3 className="mt-3 font-heading text-[24px] font-extrabold leading-tight tracking-[-0.02em] text-ink">{result.title}</h3>
     <p className="mt-2 text-sm leading-6 text-sub">{result.summary}</p>
     <div className="mt-4 grid grid-cols-2 gap-2.5"><div className="rounded-xl bg-mist p-3"><p className="text-[10px] font-bold uppercase tracking-[0.1em] text-sub">Typical APR</p><p className="mt-1 text-sm font-bold text-ink">{result.aprRange}</p></div><div className="rounded-xl bg-mist p-3"><p className="text-[10px] font-bold uppercase tracking-[0.1em] text-sub">Typical amount</p><p className="mt-1 text-sm font-bold text-ink">{result.amountRange}</p></div></div>
     <p className="mt-3 rounded-xl border border-brand-line bg-brand-soft/60 p-3.5 text-sm leading-6 text-ink">{result.why}</p>
-    <div className="mt-4 grid gap-4 sm:grid-cols-2"><div><h4 className="text-xs font-bold uppercase tracking-[0.1em] text-ink">Ask every lender</h4><ul className="mt-2 space-y-1.5">{result.questions.map((q) => <li key={q} className="flex gap-2 text-[13px] leading-5 text-sub"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{q}</li>)}</ul></div><div><h4 className="text-xs font-bold uppercase tracking-[0.1em] text-ink">Also compare</h4><ul className="mt-2 space-y-1.5">{result.alternatives.map((a) => <li key={a} className="text-[13px] leading-5 text-sub">• {a}</li>)}</ul></div></div>
+    <div className="mt-4 grid gap-4 sm:grid-cols-2"><div><h4 className="text-xs font-bold uppercase tracking-[0.1em] text-ink">Questions to ask</h4><ul className="mt-2 space-y-1.5">{result.questions.map((q) => <li key={q} className="flex gap-2 text-[13px] leading-5 text-sub"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{q}</li>)}</ul></div><div><h4 className="text-xs font-bold uppercase tracking-[0.1em] text-ink">Also compare</h4><ul className="mt-2 space-y-1.5">{result.alternatives.map((a) => <li key={a} className="text-[13px] leading-5 text-sub">• {a}</li>)}</ul></div></div>
     {result.caution && <p className="mt-4 flex gap-2 rounded-xl border border-caution-line bg-caution-soft p-3 text-[13px] leading-5 text-[#7a3410]"><TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-caution" />{result.caution}</p>}
-    <div className="mt-5 flex flex-wrap gap-2.5"><button type="button" onClick={onEstimate} className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"><Calculator className="h-4 w-4" />Estimate my payment</button><button type="button" onClick={onRestart} className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink transition hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><RotateCcw className="h-4 w-4" />Start again</button></div>
+    <div className="mt-5 flex flex-wrap gap-2.5"><button type="button" onClick={onEstimate} className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"><Calculator className="h-4 w-4" />Estimate a loan payment</button><button type="button" onClick={onRestart} className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink transition hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><RotateCcw className="h-4 w-4" />Start again</button></div>
     <p className="mt-4 text-[11px] leading-4 text-sub">Educational guidance only—not credit approval or financial advice. Eligibility, rates, fees, and terms are set by each lender.</p>
   </div>;
 }

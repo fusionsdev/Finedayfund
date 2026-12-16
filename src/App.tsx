@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
@@ -10,8 +10,8 @@ import { TermsPage } from "./pages/TermsPage";
 
 const pageMetadata: Record<string, {title: string;description: string;}> = {
   "/": {
-    title: "Compare Cash Loan Options in 60 Seconds | FinedayFunding",
-    description: "Need cash for an unexpected expense? Compare personal loans, credit union options, and safer alternatives—free, no application, no credit check."
+    title: "Compare Loan Options and Estimate Payments | FinedayFunding",
+    description: "Answer four questions to compare borrowing options and alternatives. Estimate monthly payments and total costs without an application or credit check."
   },
   "/emergency-cash": {
     title: "Emergency Cash Options Compared | FinedayFunding",
@@ -40,7 +40,7 @@ const pageMetadata: Record<string, {title: string;description: string;}> = {
 };
 
 export function App() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     const metadata = pageMetadata[pathname] ?? { title: "Page Not Found | FinedayFunding", description: "The page you requested isn't available. Explore FinedayFunding's cash loan guides instead." };
@@ -62,7 +62,7 @@ export function App() {
         window.scrollTo({ top: 0, behavior: "auto" });
       }
     });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return <Routes>
     <Route path="/" element={<HomePage />} />
