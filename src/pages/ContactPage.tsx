@@ -1,0 +1,9 @@
+import React from "react";
+import { Clock3, Mail, ShieldAlert } from "lucide-react";
+import { LegalPageLayout } from "../components/LegalPageLayout";
+
+export function ContactPage() {
+  return <LegalPageLayout eyebrow="Contact" title="Questions about FinedayFunding?" description="Contact us about site content, accessibility, privacy, or corrections. We cannot answer individual loan or financing questions by email.">
+    <section className="grid gap-5 md:grid-cols-[1.1fr_.9fr]"><div className="rounded-2xl border border-line bg-mist p-7"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand-dark"><Mail className="h-5 w-5" /></span><h2 className="mt-6 font-heading text-2xl font-extrabold text-ink">Email the site team</h2><p className="mt-3">Use email for content corrections, privacy requests, accessibility feedback, or general questions about this website.</p><a href="mailto:contact@finedayfunding.com" className="mt-5 inline-flex rounded-full bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-dark">contact@finedayfunding.com</a></div><div className="space-y-4"><div className="rounded-2xl border border-line bg-white p-6"><ShieldAlert className="h-5 w-5 text-brand" /><h2 className="mt-4 font-bold text-ink">Before you write</h2><p className="mt-2 text-sm leading-6">Do not send bank details, credit details, Social Security numbers, account credentials, or other sensitive personal information.</p></div><div className="rounded-2xl border border-line bg-white p-6"><Clock3 className="h-5 w-5 text-brand" /><h2 className="mt-4 font-bold text-ink">Urgent financial concerns</h2><p className="mt-2 text-sm leading-6">This inbox is not monitored for urgent requests. Contact your lender, service provider, or a nonprofit credit counselor directly.</p></div></div></section>
+  </LegalPageLayout>;
+}

@@ -1,0 +1,45 @@
+/* --- MANAGED FONT IMPORTS START (do not edit manually) --- */
+/* INTERNAL USE NAME: Heading */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Geist+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+/* --- MANAGED FONT IMPORTS END --- */
+
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@custom-variant dark (&:is(.dark *));
+:root {
+  --background: #f4f7f5;
+  --foreground: #0f2a24;
+  --card: #ffffff;
+  --card-foreground: #0f2a24;
+  --popover: #ffffff;
+  --popover-foreground: #0f2a24;
+  --primary: #0f2a24;
+  --primary-foreground: #ffffff;
+  --secondary: #e7f5ee;
+  --secondary-foreground: #0f2a24;
+  --muted: #eef2f0;
+  --muted-foreground: #5a6b65;
+  --accent: #e7f5ee;
+  --accent-foreground: #0f2a24;
+  --destructive: #c2410c;
+  --destructive-foreground: #ffffff;
+  --border: #e1e8e4;
+  --input: #d6dfda;
+  --ring: #0e9f6e;
+  --chart-1: #0e9f6e;
+  --chart-2: #0f2a24;
+  --chart-3: #f5c84c;
+  --chart-4: #5a6b65;
+  --chart-5: #b9e5d1;
+  --radius: 0.75rem;
+}
+@layer base {
+  * { @apply border-border outline-ring; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; margin: 0; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  ::selection { background: #c6ecd9; color: #0f2a24; }
+  input[type="range"] { accent-color: #0e9f6e; }
+}

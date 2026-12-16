@@ -1,0 +1,20 @@
+import React from "react";
+import { LegalPageLayout } from "../components/LegalPageLayout";
+
+export function PrivacyPage() {
+  return <LegalPageLayout eyebrow="Privacy policy" title="A simple site with limited data collection." description="This policy explains what information FinedayFunding currently processes and the privacy choices available to visitors in the United States." updated="November 27, 2026">
+    <PolicySection title="Summary"><p>FinedayFunding does not currently use user accounts, contact forms, analytics cookies, advertising pixels, behavioral profiling, remarketing tags, lead-generation tools, or affiliate tracking. We do not sell personal information.</p></PolicySection>
+    <PolicySection title="Information you choose to provide"><p>If you email us, we receive the email address, message, and any information you include. Please do not send medical records, financial account information, government identifiers, or other sensitive personal information. We use email information only to respond, address a request, maintain appropriate records, and protect the site.</p></PolicySection>
+    <PolicySection title="Loan guide answers"><p>Answers selected in the loan option finder and calculator are used in your browser to display an educational result. They are not submitted to us, saved to an account, used for a credit decision, or shared with a lender or financing provider.</p></PolicySection>
+    <PolicySection title="Technical information and external assets"><p>Like most websites, the hosting provider may process basic technical information such as IP address, browser type, request time, and security logs to deliver and protect the site. The site also loads fonts from Google Fonts and images from a content delivery network; those providers may receive basic connection information when your browser requests an asset. Their handling of information is governed by their own policies.</p></PolicySection>
+    <PolicySection title="Cookies and advertising technology"><p>We do not currently set analytics or advertising cookies and do not load Google Ads, Google Analytics, Microsoft UET, or similar tracking tags. If this changes, we will update this policy and implement any notice or consent controls required by applicable law before activating those technologies.</p></PolicySection>
+    <PolicySection title="Sharing and retention"><p>We do not sell personal information or share it for cross-context behavioral advertising. Email messages may be processed by our email service and retained only as reasonably needed to respond, maintain records, resolve disputes, or meet legal obligations. Technical logs may be retained by hosting and security providers according to their operational policies.</p></PolicySection>
+    <PolicySection title="Your privacy choices"><p>You may request access to, correction of, or deletion of information you submitted directly to us, subject to applicable exceptions. Email <a className="font-semibold text-brand-dark underline" href="mailto:contact@finedayfunding.com">contact@finedayfunding.com</a>. We may need to verify a request before acting on it.</p></PolicySection>
+    <PolicySection title="Children’s privacy"><p>This site is intended for adults seeking general personal-finance information and is not directed to children under 13. We do not knowingly collect personal information from children.</p></PolicySection>
+    <PolicySection title="Policy changes"><p>We may update this policy as the site or applicable requirements change. The current version and effective date will remain available on this page.</p></PolicySection>
+  </LegalPageLayout>;
+}
+
+function PolicySection({ title, children }: {title: string;children: React.ReactNode;}) {
+  return <section><h2 className="font-heading text-2xl font-extrabold tracking-[-0.02em] text-ink">{title}</h2><div className="mt-3">{children}</div></section>;
+}
