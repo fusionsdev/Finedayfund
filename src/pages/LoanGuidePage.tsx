@@ -7,6 +7,7 @@ import { LoanOptionsOverview } from "../components/LoanOptionsOverview";
 import { QuestionsLibrary } from "../components/QuestionsLibrary";
 import { RepaymentCalculator } from "../components/RepaymentCalculator";
 import { ClosingCta, EducationalDisclaimer, MobileStickyCta, TrustStrip } from "../components/SharedSections";
+import { InlineCtaBanner } from "../components/ConversionSections";
 import { LoanEstimateProvider } from "../contexts/LoanEstimateContext";
 import { loanGuides, type GuideKind } from "../data/loanGuides";
 
@@ -31,13 +32,14 @@ export function LoanGuidePage({ kind }: LoanGuidePageProps) {
     <section id="use-cases" className="scroll-mt-28 bg-white px-5 py-20 sm:py-24"><div className="mx-auto max-w-[1120px]"><div className="max-w-[640px]"><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">{content.label} situations</p><h2 className="mt-3 font-heading text-[34px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[40px]">Typical costs and smart first moves.</h2></div>
       <div className="mt-10 grid gap-4 md:grid-cols-2">{content.useCases.map((item) => <article key={item.title} className="rounded-[20px] border border-line p-6"><div className="flex items-start justify-between gap-4"><h3 className="font-heading text-xl font-extrabold">{item.title}</h3><span className="shrink-0 rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand-dark">{item.typicalCost}</span></div><p className="mt-2 text-sm leading-6 text-sub">{item.description}</p><ul className="mt-4 space-y-1.5 border-t border-line pt-4">{item.tips.map((tip) => <li key={tip} className="text-sm text-sub">• {tip}</li>)}</ul></article>)}</div>
       <p className="mt-4 text-xs leading-5 text-sub">Cost ranges are broad educational estimates only and vary by location, provider, and circumstances.</p>
+      <div className="mt-10"><InlineCtaBanner title={`Not sure which option fits your ${content.label.toLowerCase()} need?`} text="Answer four quick questions to see the option worth comparing first—free, private, and no credit check." /></div>
     </div></section>
 
     <section className="bg-mist px-5 py-20 sm:py-24"><div className="mx-auto max-w-[1120px]"><div className="max-w-[620px]"><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">Gut check</p><h2 className="mt-3 font-heading text-[34px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[40px]">Should you borrow right now?</h2></div><div className="mt-10 grid gap-4 md:grid-cols-3">
       <SignCard icon={<ThumbsUp className="h-5 w-5" />} title="Borrowing may fit" items={content.fitSigns} tone="good" />
       <SignCard icon={<PauseCircle className="h-5 w-5" />} title="Slow down & compare" items={content.slowSigns} tone="pause" />
       <SignCard icon={<OctagonX className="h-5 w-5" />} title="Walk away" items={content.avoidSigns} tone="stop" />
-    </div></div></section>
+    </div><div className="mt-10"><InlineCtaBanner title="Ready to compare with confidence?" text="Get a personalized starting point with typical APRs and safer alternatives in about 60 seconds." cta="Start the free finder" /></div></div></section>
 
     <section className="bg-white px-5 py-20 sm:py-24"><div className="mx-auto grid max-w-[1120px] gap-10 lg:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">Before you sign</p><h2 className="mt-3 font-heading text-[34px] font-extrabold leading-tight tracking-[-0.03em]">Six questions to ask every lender.</h2><p className="mt-4 text-[15px] leading-6 text-sub">Get the answers in writing so you can compare offers fairly.</p></div><div className="grid gap-3 sm:grid-cols-2">{lenderQuestions.map((q) => <div key={q} className="flex gap-3 rounded-xl border border-line bg-mist p-4"><CircleDollarSign className="mt-0.5 h-5 w-5 shrink-0 text-brand" /><p className="text-sm font-semibold leading-6 text-ink">{q}</p></div>)}</div></div></section>
 

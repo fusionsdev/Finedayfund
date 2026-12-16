@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Calculator, Car, Check, Clock, CreditCard, HeartPulse, Home, Layers, Lock, RotateCcw, ShoppingBag, TriangleAlert, Zap } from "lucide-react";
-import { useLoanEstimate } from "../contexts/LoanEstimateContext";
+import { useNavigate } from "react-router-dom";
+import { storeEstimateForNextPage, useLoanEstimate } from "../contexts/LoanEstimateContext";
 import { getLoanEstimate, getLoanMatch, type AmountBand, type CreditBand, type LoanAnswers, type LoanPurpose, type Timing } from "../utils/loanMatch";
 
 type LoanMatchGuideProps = {defaultPurpose?: LoanPurpose;};
@@ -27,6 +28,7 @@ export function LoanMatchGuide({ defaultPurpose }: LoanMatchGuideProps) {
   const [answers, setAnswers] = useState<DraftAnswers>({ purpose: defaultPurpose });
   const advanceTimer = useRef<number | null>(null);
   const { setEstimate } = useLoanEstimate();
+  const navigate = useNavigate();
 
   useEffect(() => {setAnswers((current) => ({ ...current, purpose: defaultPurpose ?? current.purpose }));}, [defaultPurpose]);
   useEffect(() => () => {if (advanceTimer.current) window.clearTimeout(advanceTimer.current);}, []);
@@ -53,12 +55,19 @@ export function LoanMatchGuide({ defaultPurpose }: LoanMatchGuideProps) {
 
   function estimatePayment() {
     if (!complete) return;
-    setEstimate(getLoanEstimate(answers as LoanAnswers));
-    document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" });
+    const estimate = getLoanEstimate(answers as LoanAnswers);
+    const calculator = document.getElementById("calculator");
+    if (calculator) {
+      setEstimate(estimate);
+      calculator.scrollIntoView({ behavior: "smooth" });
+    } else {
+      storeEstimateForNextPage(estimate);
+      navigate("/#calculator");
+    }
   }
 
   return <div id="match" className="scroll-mt-32 overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_60px_rgba(15,42,36,0.12)]">
-    <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5 text-white"><p className="font-heading text-sm font-bold">Free loan option finder</p><span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#a9d9c5]"><Lock className="h-3 w-3" />Private · No credit check</span></div>
+    <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5 text-white"><p className="font-heading text-sm font-bold">Free loan option finder</p><span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#a9d9c5]"><Lock className="h-3 w-3" />Free · Private</span></div>
     <div className="p-5 sm:p-6">
       {!result && <div className="flex gap-1.5" aria-label={`Step ${step + 1} of 4`}>{stepLabels.map((label, index) => <div key={label} className="flex-1"><div className={`h-1.5 rounded-full transition-colors ${index <= step ? "bg-brand" : "bg-line"}`} /><span className={`mt-1.5 hidden text-[10px] font-semibold sm:block ${index <= step ? "text-brand-dark" : "text-sub"}`}>{label}</span></div>)}</div>}
       <AnimatePresence mode="wait">

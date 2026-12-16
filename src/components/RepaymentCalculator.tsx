@@ -29,7 +29,7 @@ export function RepaymentCalculator() {
   }
 
   return <section id="calculator" className="scroll-mt-28 bg-mist px-5 py-20 sm:py-24"><div className="mx-auto max-w-[1120px]">
-    <div className="max-w-[640px]"><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">Repayment calculator</p><h2 className="mt-3 font-heading text-[34px] font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-[40px]">See the true cost before you borrow.</h2><p className="mt-4 text-[16px] leading-7 text-sub">Adjust the amount, term, and APR to compare monthly payments with total repayment.</p></div>
+    <div className="max-w-[640px]"><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">Calculator</p><h2 className="mt-3 font-heading text-[32px] font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-[38px]">See the true cost.</h2></div>
     <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
       <div className="space-y-7 rounded-[24px] border border-line bg-white p-6 sm:p-8">
         {prefilled && <p className="flex items-start gap-2 rounded-xl bg-brand-soft px-3.5 py-2.5 text-[13px] font-semibold leading-5 text-brand-dark" role="status"><Sparkles className="mt-0.5 h-4 w-4 shrink-0" />Prefilled from your finder answers. Adjust anything to explore.</p>}
